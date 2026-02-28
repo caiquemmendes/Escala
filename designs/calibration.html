@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cronograma Clean - Calibração</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=JetBrains+Mono:wght@100..800&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#111111", // Ink Black
+              "background-light": "#F4F5F7", // Cold Concrete
+              "background-dark": "#101b22", 
+              "shift-night": "#6C5CE7", // Electric Purple
+              "shift-morning": "#0984E3", // Electron Blue
+              "shift-afternoon": "#E17055", // Burnt Orange
+              "shift-off": "#00B894", // Mint Leaf
+              "surface": "#FFFFFF",
+              "text-main": "#2D3436",
+              "text-muted": "#B2BEC3",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"],
+              "body": ["DM Sans", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"],
+            },
+            boxShadow: {
+              'hard': '0 2px 0 0 rgba(0,0,0,0.05)', // Minimalist hard shadow
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom Utilities for "Clinical Pop" feel */
+        .card-interaction {
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .card-interaction:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        /* Shift specific hover borders */
+        .hover-night:hover { border-color: #6C5CE7; background-color: #F8F7FF; }
+        .hover-morning:hover { border-color: #0984E3; background-color: #F0F7FD; }
+        .hover-afternoon:hover { border-color: #E17055; background-color: #FFF6F4; }
+        .hover-off:hover { border-color: #00B894; background-color: #F0FDF9; }
+
+        /* Underline style */
+        .highlight-mint {
+            text-decoration: underline;
+            text-decoration-color: #00B894;
+            text-decoration-thickness: 4px;
+            text-underline-offset: 4px;
+        }
+    </style>
+</head>
+<body class="bg-background-light text-text-main h-screen w-full flex flex-col overflow-hidden antialiased selection:bg-shift-off selection:text-white">
+<!-- Main Container -->
+<main class="flex-1 flex flex-col items-center justify-center p-6 w-full h-full relative">
+<!-- Abstract Background Decoration (Subway Map Vibe) -->
+<div aria-hidden="true" class="absolute inset-0 pointer-events-none opacity-[0.03] overflow-hidden">
+<div class="absolute top-[-10%] left-[20%] w-[2px] h-[120%] bg-primary rotate-12"></div>
+<div class="absolute top-[-10%] right-[30%] w-[2px] h-[120%] bg-primary -rotate-12"></div>
+<div class="absolute top-[30%] left-[-10%] w-[120%] h-[2px] bg-primary rotate-3"></div>
+</div>
+<!-- Content Wrapper -->
+<div class="relative z-10 w-full max-w-[600px] flex flex-col gap-10">
+<!-- Header Section -->
+<div class="text-center space-y-4">
+<h1 class="font-display font-bold text-4xl md:text-5xl text-primary leading-tight tracking-tight">
+                    Qual foi sua escala <br class="md:hidden"/>
+<span class="highlight-mint">de ontem</span>?
+                </h1>
+<p class="font-body text-text-muted text-lg font-medium max-w-md mx-auto">
+                    Selecione para gerar sua previsão mensal.
+                </p>
+</div>
+<!-- Grid Selection -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+<!-- Card 1: Night Shift (Purple) -->
+<button class="group card-interaction hover-night relative flex flex-col justify-between p-6 bg-surface border border-gray-200 rounded-xl h-[140px] text-left">
+<div class="flex items-start justify-between w-full">
+<div class="p-2 rounded-lg bg-shift-night/10 text-shift-night group-hover:bg-shift-night group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">bedtime</span>
+</div>
+<div class="h-2 w-2 rounded-full bg-shift-night"></div>
+</div>
+<div class="flex items-end justify-between w-full mt-auto">
+<span class="font-display font-bold text-xl text-primary">Escala 1</span>
+<span class="font-mono text-sm font-medium text-text-muted group-hover:text-shift-night transition-colors">18:00 - 00:00</span>
+</div>
+</button>
+<!-- Card 2: Morning Shift (Blue) -->
+<button class="group card-interaction hover-morning relative flex flex-col justify-between p-6 bg-surface border border-gray-200 rounded-xl h-[140px] text-left">
+<div class="flex items-start justify-between w-full">
+<div class="p-2 rounded-lg bg-shift-morning/10 text-shift-morning group-hover:bg-shift-morning group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">wb_twilight</span>
+</div>
+<div class="h-2 w-2 rounded-full bg-shift-morning"></div>
+</div>
+<div class="flex items-end justify-between w-full mt-auto">
+<span class="font-display font-bold text-xl text-primary">Escala 2</span>
+<span class="font-mono text-sm font-medium text-text-muted group-hover:text-shift-morning transition-colors">06:00 - 12:00</span>
+</div>
+</button>
+<!-- Card 3: Afternoon Shift (Orange) -->
+<button class="group card-interaction hover-afternoon relative flex flex-col justify-between p-6 bg-surface border border-gray-200 rounded-xl h-[140px] text-left">
+<div class="flex items-start justify-between w-full">
+<div class="p-2 rounded-lg bg-shift-afternoon/10 text-shift-afternoon group-hover:bg-shift-afternoon group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">sunny</span>
+</div>
+<div class="h-2 w-2 rounded-full bg-shift-afternoon"></div>
+</div>
+<div class="flex items-end justify-between w-full mt-auto">
+<span class="font-display font-bold text-xl text-primary">Escala 3</span>
+<span class="font-mono text-sm font-medium text-text-muted group-hover:text-shift-afternoon transition-colors">12:00 - 18:00</span>
+</div>
+</button>
+<!-- Card 4: Off Day (Green) -->
+<button class="group card-interaction hover-off relative flex flex-col justify-between p-6 bg-surface border border-gray-200 rounded-xl h-[140px] text-left">
+<div class="flex items-start justify-between w-full">
+<div class="p-2 rounded-lg bg-shift-off/10 text-shift-off group-hover:bg-shift-off group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">weekend</span>
+</div>
+<div class="h-2 w-2 rounded-full bg-shift-off"></div>
+</div>
+<div class="flex items-end justify-between w-full mt-auto">
+<span class="font-display font-bold text-xl text-primary">Folga</span>
+<span class="font-mono text-sm font-medium text-text-muted group-hover:text-shift-off transition-colors">Livre</span>
+</div>
+</button>
+</div>
+<!-- Footer Note -->
+<div class="text-center pt-6">
+<p class="text-xs text-text-muted font-body">
+                    A previsão será calculada automaticamente.
+                </p>
+</div>
+</div>
+</main>
+</body></html>

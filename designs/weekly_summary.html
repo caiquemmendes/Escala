@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cronograma Clean - Visão Mensal</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#111111", // Ink Black
+                        "background-light": "#F4F5F7", // Cold Concrete
+                        "background-dark": "#101b22",
+                        "surface": "#FFFFFF",
+                        "shift-night": "#6C5CE7", // Electric Purple
+                        "shift-morning": "#0984E3", // Electron Blue
+                        "shift-afternoon": "#E17055", // Burnt Orange
+                        "shift-off": "#00B894", // Mint Leaf
+                        "text-main": "#2D3436",
+                        "text-muted": "#B2BEC3",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["DM Sans", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "card": "12px",
+                        "tag": "4px",
+                    },
+                    boxShadow: {
+                        "crisp": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Tooltip Styling for that 'Clinical Pop' feel */
+        .tooltip-trigger:hover .tooltip-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .tooltip-content {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(8px);
+            z-index: 50;
+        }
+
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-body text-text-main selection:bg-shift-morning selection:text-white">
+<!-- Main Layout -->
+<div class="flex flex-col h-full grow w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+<div class="flex items-center gap-4">
+<div class="bg-primary text-white p-2 rounded-lg">
+<span class="material-symbols-outlined text-2xl">calendar_view_month</span>
+</div>
+<div>
+<h1 class="font-display font-bold text-3xl text-primary tracking-tight leading-none">Novembro 2023</h1>
+<p class="text-text-muted font-mono text-sm mt-1">Visão Geral Mensal</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="group flex items-center justify-center size-10 rounded-xl bg-white border border-gray-200 hover:border-primary hover:bg-primary hover:text-white transition-all duration-200">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="h-10 px-6 rounded-xl bg-white border border-gray-200 font-display font-bold text-primary hover:border-primary hover:bg-primary hover:text-white transition-all duration-200">
+                    Hoje
+                </button>
+<button class="group flex items-center justify-center size-10 rounded-xl bg-white border border-gray-200 hover:border-primary hover:bg-primary hover:text-white transition-all duration-200">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</header>
+<!-- Calendar Grid Container -->
+<div class="flex flex-col bg-white rounded-[24px] shadow-sm border border-gray-200 overflow-hidden">
+<!-- Weekday Headers -->
+<div class="grid grid-cols-7 border-b border-gray-100 bg-gray-50/50">
+<div class="py-4 text-center font-mono text-sm font-medium text-text-muted">DOM</div>
+<div class="py-4 text-center font-mono text-sm font-medium text-text-muted">SEG</div>
+<div class="py-4 text-center font-mono text-sm font-medium text-text-muted">TER</div>
+<div class="py-4 text-center font-mono text-sm font-medium text-text-muted">QUA</div>
+<div class="py-4 text-center font-mono text-sm font-medium text-text-muted">QUI</div>
+<div class="py-4 text-center font-mono text-sm font-medium text-text-muted">SEX</div>
+<div class="py-4 text-center font-mono text-sm font-medium text-text-muted">SÁB</div>
+</div>
+<!-- Days Grid -->
+<div class="grid grid-cols-7 auto-rows-fr bg-gray-100 gap-px border-b border-gray-100">
+<!-- Previous Month Days (Muted) -->
+<div class="bg-white/40 h-32 md:h-40 p-3 relative flex flex-col items-center justify-start group">
+<span class="self-start font-mono text-sm text-gray-300">29</span>
+</div>
+<div class="bg-white/40 h-32 md:h-40 p-3 relative flex flex-col items-center justify-start group">
+<span class="self-start font-mono text-sm text-gray-300">30</span>
+</div>
+<div class="bg-white/40 h-32 md:h-40 p-3 relative flex flex-col items-center justify-start group">
+<span class="self-start font-mono text-sm text-gray-300">31</span>
+</div>
+<!-- Current Month Days -->
+<!-- Day 1: Morning -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-blue-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">1</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-morning shadow-sm ring-4 ring-transparent group-hover:ring-blue-100 transition-all"></div>
+<!-- Tooltip -->
+<div class="tooltip-content absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-max max-w-[200px] bg-primary text-white p-3 rounded-lg shadow-xl pointer-events-none">
+<div class="text-xs font-mono opacity-70 mb-1">01 NOV • QUARTA</div>
+<div class="font-display font-bold text-sm">Escala 2</div>
+<div class="text-xs font-mono mt-1 text-blue-200">06:00 - 12:00</div>
+<div class="absolute bottom-[-6px] left-1/2 -translate-x-1/2 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-primary"></div>
+</div>
+</div>
+<!-- Day 2: Afternoon -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-orange-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">2</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-afternoon shadow-sm ring-4 ring-transparent group-hover:ring-orange-100 transition-all"></div>
+<!-- Tooltip -->
+<div class="tooltip-content absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-max max-w-[200px] bg-primary text-white p-3 rounded-lg shadow-xl pointer-events-none">
+<div class="text-xs font-mono opacity-70 mb-1">02 NOV • QUINTA</div>
+<div class="font-display font-bold text-sm">Escala 3</div>
+<div class="text-xs font-mono mt-1 text-orange-200">12:00 - 18:00</div>
+<div class="absolute bottom-[-6px] left-1/2 -translate-x-1/2 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-primary"></div>
+</div>
+</div>
+<!-- Day 3: Off -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-green-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">3</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-off shadow-sm ring-4 ring-transparent group-hover:ring-green-100 transition-all"></div>
+<!-- Tooltip -->
+<div class="tooltip-content absolute bottom-full mb-2 right-0 md:right-auto md:left-1/2 md:-translate-x-1/2 w-max max-w-[200px] bg-primary text-white p-3 rounded-lg shadow-xl pointer-events-none">
+<div class="text-xs font-mono opacity-70 mb-1">03 NOV • SEXTA</div>
+<div class="font-display font-bold text-sm">Folga</div>
+<div class="text-xs font-mono mt-1 text-green-200">Dia Livre</div>
+<div class="absolute bottom-[-6px] right-4 md:right-auto md:left-1/2 md:-translate-x-1/2 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-primary"></div>
+</div>
+</div>
+<!-- Day 4: Night -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-purple-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">4</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-night shadow-sm ring-4 ring-transparent group-hover:ring-purple-100 transition-all"></div>
+<!-- Tooltip (Right edge adjustment) -->
+<div class="tooltip-content absolute bottom-full mb-2 right-0 w-max max-w-[200px] bg-primary text-white p-3 rounded-lg shadow-xl pointer-events-none">
+<div class="text-xs font-mono opacity-70 mb-1">04 NOV • SÁBADO</div>
+<div class="font-display font-bold text-sm">Escala 1</div>
+<div class="text-xs font-mono mt-1 text-purple-200">18:00 - 00:00</div>
+<div class="absolute bottom-[-6px] right-4 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-primary"></div>
+</div>
+</div>
+<!-- Week 2 -->
+<!-- Day 5: Morning -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-blue-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">5</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-morning shadow-sm ring-4 ring-transparent group-hover:ring-blue-100 transition-all"></div>
+</div>
+<!-- Day 6: Afternoon -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-orange-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">6</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-afternoon shadow-sm ring-4 ring-transparent group-hover:ring-orange-100 transition-all"></div>
+</div>
+<!-- Day 7: Off -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-green-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">7</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-off shadow-sm ring-4 ring-transparent group-hover:ring-green-100 transition-all"></div>
+</div>
+<!-- Day 8: Night -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-purple-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">8</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-night shadow-sm ring-4 ring-transparent group-hover:ring-purple-100 transition-all"></div>
+</div>
+<!-- Day 9: Morning -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-blue-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">9</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-morning shadow-sm ring-4 ring-transparent group-hover:ring-blue-100 transition-all"></div>
+</div>
+<!-- Day 10: Afternoon -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-orange-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">10</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-afternoon shadow-sm ring-4 ring-transparent group-hover:ring-orange-100 transition-all"></div>
+</div>
+<!-- Day 11: Off -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-green-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">11</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-off shadow-sm ring-4 ring-transparent group-hover:ring-green-100 transition-all"></div>
+</div>
+<!-- Week 3 -->
+<!-- Day 12: Night (TODAY) -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger ring-2 ring-inset ring-primary z-10 cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">12</span>
+<div class="absolute top-3 right-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-primary text-white font-mono tracking-wide">HOJE</span>
+</div>
+<div class="size-4 md:size-6 rounded-full bg-shift-night shadow-sm ring-4 ring-transparent group-hover:ring-purple-100 transition-all"></div>
+<!-- Tooltip -->
+<div class="tooltip-content absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-max max-w-[200px] bg-primary text-white p-3 rounded-lg shadow-xl pointer-events-none">
+<div class="text-xs font-mono opacity-70 mb-1">12 NOV • DOMINGO</div>
+<div class="font-display font-bold text-sm">Escala 1</div>
+<div class="text-xs font-mono mt-1 text-purple-200">18:00 - 00:00</div>
+<div class="absolute bottom-[-6px] left-1/2 -translate-x-1/2 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-primary"></div>
+</div>
+</div>
+<!-- Day 13: Morning -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-blue-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">13</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-morning shadow-sm ring-4 ring-transparent group-hover:ring-blue-100 transition-all"></div>
+</div>
+<!-- Day 14: Afternoon -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-orange-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">14</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-afternoon shadow-sm ring-4 ring-transparent group-hover:ring-orange-100 transition-all"></div>
+</div>
+<!-- Day 15: Off -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-green-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">15</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-off shadow-sm ring-4 ring-transparent group-hover:ring-green-100 transition-all"></div>
+</div>
+<!-- Day 16: Night -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-purple-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">16</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-night shadow-sm ring-4 ring-transparent group-hover:ring-purple-100 transition-all"></div>
+</div>
+<!-- Day 17: Morning -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-blue-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">17</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-morning shadow-sm ring-4 ring-transparent group-hover:ring-blue-100 transition-all"></div>
+</div>
+<!-- Day 18: Afternoon -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-orange-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">18</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-afternoon shadow-sm ring-4 ring-transparent group-hover:ring-orange-100 transition-all"></div>
+</div>
+<!-- Week 4 -->
+<!-- Day 19: Off -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-green-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">19</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-off shadow-sm ring-4 ring-transparent group-hover:ring-green-100 transition-all"></div>
+</div>
+<!-- Day 20: Night -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-purple-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">20</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-night shadow-sm ring-4 ring-transparent group-hover:ring-purple-100 transition-all"></div>
+</div>
+<!-- Day 21: Morning -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-blue-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">21</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-morning shadow-sm ring-4 ring-transparent group-hover:ring-blue-100 transition-all"></div>
+</div>
+<!-- Day 22: Afternoon -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-orange-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">22</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-afternoon shadow-sm ring-4 ring-transparent group-hover:ring-orange-100 transition-all"></div>
+</div>
+<!-- Day 23: Off -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-green-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">23</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-off shadow-sm ring-4 ring-transparent group-hover:ring-green-100 transition-all"></div>
+</div>
+<!-- Day 24: Night -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-purple-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">24</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-night shadow-sm ring-4 ring-transparent group-hover:ring-purple-100 transition-all"></div>
+</div>
+<!-- Day 25: Morning -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-blue-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">25</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-morning shadow-sm ring-4 ring-transparent group-hover:ring-blue-100 transition-all"></div>
+</div>
+<!-- Week 5 -->
+<!-- Day 26: Afternoon -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-orange-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">26</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-afternoon shadow-sm ring-4 ring-transparent group-hover:ring-orange-100 transition-all"></div>
+</div>
+<!-- Day 27: Off -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-green-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">27</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-off shadow-sm ring-4 ring-transparent group-hover:ring-green-100 transition-all"></div>
+</div>
+<!-- Day 28: Night -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-purple-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">28</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-night shadow-sm ring-4 ring-transparent group-hover:ring-purple-100 transition-all"></div>
+</div>
+<!-- Day 29: Morning -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-blue-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">29</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-morning shadow-sm ring-4 ring-transparent group-hover:ring-blue-100 transition-all"></div>
+</div>
+<!-- Day 30: Afternoon -->
+<div class="bg-white h-32 md:h-40 p-3 relative flex flex-col items-center justify-center group tooltip-trigger hover:bg-orange-50/30 transition-colors cursor-pointer">
+<span class="absolute top-3 left-3 font-display font-bold text-lg text-primary">30</span>
+<div class="size-4 md:size-6 rounded-full bg-shift-afternoon shadow-sm ring-4 ring-transparent group-hover:ring-orange-100 transition-all"></div>
+</div>
+<!-- Next Month Days (Muted) -->
+<div class="bg-white/40 h-32 md:h-40 p-3 relative flex flex-col items-center justify-start group">
+<span class="self-start font-mono text-sm text-gray-300">1</span>
+</div>
+<div class="bg-white/40 h-32 md:h-40 p-3 relative flex flex-col items-center justify-start group">
+<span class="self-start font-mono text-sm text-gray-300">2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer Legend -->
+<div class="sticky bottom-0 w-full bg-white/95 backdrop-blur-sm border-t border-gray-200 py-4 px-6 mt-auto">
+<div class="max-w-[1200px] mx-auto flex flex-wrap justify-center gap-6 sm:gap-12">
+<div class="flex items-center gap-3">
+<div class="size-3 rounded-full bg-shift-night"></div>
+<span class="font-display font-medium text-sm text-primary">Noite (18-00)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-3 rounded-full bg-shift-morning"></div>
+<span class="font-display font-medium text-sm text-primary">Manhã (06-12)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-3 rounded-full bg-shift-afternoon"></div>
+<span class="font-display font-medium text-sm text-primary">Tarde (12-18)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-3 rounded-full bg-shift-off ring-1 ring-offset-1 ring-offset-white ring-gray-100"></div>
+<span class="font-display font-bold text-sm text-shift-off">Folga</span>
+</div>
+</div>
+</div>
+</body></html>

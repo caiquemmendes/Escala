@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cronograma Clean - Previsão</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0984E3", // Matches Morning shift
+                        "ink": "#111111",
+                        "background-light": "#F4F5F7",
+                        "surface": "#FFFFFF",
+                        "shift-night": "#6C5CE7",
+                        "shift-morning": "#0984E3",
+                        "shift-afternoon": "#E17055",
+                        "shift-off": "#00B894",
+                        "muted": "#B2BEC3",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["DM Sans", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "card": "12px",
+                        "tag": "4px",
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for clinical feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F5F7; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E0; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A0AEC0; 
+        }
+        
+        .timeline-line {
+            background-image: linear-gradient(#B2BEC3 50%, rgba(255,255,255,0) 0%);
+            background-position: right;
+            background-size: 2px 14px;
+            background-repeat: repeat-y;
+        }
+
+        /* Hover effects for rows */
+        .hover-glow-purple:hover { background-color: rgba(108, 92, 231, 0.05); }
+        .hover-glow-blue:hover { background-color: rgba(9, 132, 227, 0.05); }
+        .hover-glow-orange:hover { background-color: rgba(225, 112, 85, 0.05); }
+        .hover-glow-green:hover { background-color: rgba(0, 184, 148, 0.05); }
+    </style>
+</head>
+<body class="bg-background-light min-h-screen text-[#2D3436] font-body selection:bg-shift-morning selection:text-white">
+<div class="flex h-screen overflow-hidden">
+<!-- Left Sidebar (Fixed) -->
+<aside class="w-80 flex-shrink-0 bg-surface border-r border-[#E2E8F0] z-20 flex flex-col justify-between hidden md:flex">
+<div class="p-8 flex flex-col gap-8">
+<!-- Header -->
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-ink text-2xl">grid_view</span>
+<h1 class="font-display font-bold text-xl text-ink tracking-tight">Cronograma Clean</h1>
+</div>
+<p class="text-sm text-muted">Planejamento de turnos</p>
+</div>
+<!-- Today Summary Card -->
+<div class="bg-white border border-[#E2E8F0] rounded-card p-6 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-shift-morning"></div>
+<div class="flex justify-between items-start mb-4">
+<span class="text-xs font-bold tracking-wider text-muted uppercase">Status Atual</span>
+<span class="bg-shift-morning/10 text-shift-morning text-xs font-mono font-bold px-2 py-1 rounded-tag">HOJE</span>
+</div>
+<h2 class="font-display font-bold text-3xl text-ink mb-1">Escala 2</h2>
+<p class="font-mono text-lg text-muted mb-4">06:00 - 12:00</p>
+<div class="flex items-center gap-2 text-sm text-[#2D3436]">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span>Faltam 4h para o fim</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="space-y-3">
+<p class="text-xs font-bold text-muted uppercase tracking-wider">Legenda</p>
+<div class="grid grid-cols-1 gap-2">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-shift-night"></div>
+<span class="text-sm font-medium">Escala 1 (18h - 00h)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-shift-morning"></div>
+<span class="text-sm font-medium">Escala 2 (06h - 12h)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-shift-afternoon"></div>
+<span class="text-sm font-medium">Escala 3 (12h - 18h)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-shift-off"></div>
+<span class="text-sm font-medium">Folga (Livre)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Actions -->
+<div class="p-8 border-t border-[#E2E8F0] bg-[#FAFBFC]">
+<div class="flex flex-col gap-3">
+<button class="flex items-center justify-center gap-2 w-full py-3 px-4 bg-ink text-white rounded-card font-display font-bold hover:bg-black transition-colors">
+<span class="material-symbols-outlined text-lg">print</span>
+                        Exportar PDF
+                    </button>
+<button class="flex items-center justify-center gap-2 w-full py-3 px-4 bg-white border border-[#E2E8F0] text-ink rounded-card font-display font-bold hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined text-lg">refresh</span>
+                        Recalcular
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area (Scrollable) -->
+<main class="flex-1 h-full overflow-y-auto relative bg-background-light">
+<!-- Mobile Header (Visible only on mobile) -->
+<div class="md:hidden sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-[#E2E8F0] p-4 flex justify-between items-center">
+<h1 class="font-display font-bold text-lg text-ink">Sua Previsão</h1>
+<button class="p-2 rounded-lg bg-gray-100 text-ink">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<div class="max-w-3xl mx-auto px-6 py-12 md:px-12">
+<header class="mb-12 flex justify-between items-end">
+<div>
+<h2 class="text-4xl font-display font-bold text-ink tracking-tight mb-2">Próximos 30 Dias</h2>
+<p class="text-muted text-lg font-body">Ciclo calculado a partir de hoje.</p>
+</div>
+</header>
+<!-- Timeline Container -->
+<div class="relative pl-4">
+<!-- Vertical Dashed Line -->
+<div class="absolute left-[27px] top-4 bottom-0 w-[2px] timeline-line z-0"></div>
+<!-- Week Separator 1 -->
+<div class="relative z-10 flex items-center gap-4 mb-6">
+<div class="w-8 h-8 rounded-full bg-white border border-[#E2E8F0] flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-sm text-muted">calendar_view_week</span>
+</div>
+<span class="text-xs font-bold text-muted uppercase tracking-wider bg-background-light px-2">Semana 1</span>
+</div>
+<!-- DAY 1: TODAY (Morning Shift) -->
+<div class="group relative flex gap-6 items-stretch mb-4 hover-glow-blue rounded-card transition-colors cursor-pointer p-2 -ml-2">
+<!-- Left Date Info -->
+<div class="w-24 flex-shrink-0 text-right pt-3 flex flex-col items-end">
+<span class="font-mono font-bold text-lg text-ink">12 NOV</span>
+<span class="font-body text-sm text-muted">Segunda</span>
+</div>
+<!-- Connector Dot -->
+<div class="absolute left-[31px] top-[26px] w-3 h-3 bg-shift-morning rounded-full border-2 border-white z-10 shadow-sm"></div>
+<!-- Card -->
+<div class="flex-1 bg-[#FEF9E7] border border-[#E2E8F0] border-l-4 border-l-shift-morning rounded-card p-4 shadow-sm flex justify-between items-center">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-display font-bold text-lg text-ink">Escala 2</h3>
+<span class="bg-[#F0E68C] text-[#555] text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Hoje</span>
+</div>
+<p class="text-sm text-gray-600">Turno da Manhã</p>
+</div>
+<div class="font-mono font-medium text-lg text-ink">06:00 - 12:00</div>
+</div>
+</div>
+<!-- DAY 2: Afternoon Shift -->
+<div class="group relative flex gap-6 items-stretch mb-4 hover-glow-orange rounded-card transition-colors cursor-pointer p-2 -ml-2">
+<div class="w-24 flex-shrink-0 text-right pt-3 flex flex-col items-end">
+<span class="font-mono font-medium text-lg text-gray-500 group-hover:text-ink transition-colors">13 NOV</span>
+<span class="font-body text-sm text-muted">Terça</span>
+</div>
+<div class="absolute left-[31px] top-[26px] w-3 h-3 bg-white border-2 border-shift-afternoon rounded-full z-10"></div>
+<div class="flex-1 bg-white border border-[#E2E8F0] border-l-4 border-l-shift-afternoon rounded-card p-4 shadow-sm flex justify-between items-center group-hover:border-shift-afternoon/30 transition-colors">
+<div>
+<h3 class="font-display font-bold text-lg text-ink mb-1">Escala 3</h3>
+<p class="text-sm text-muted">Tarde</p>
+</div>
+<div class="font-mono font-medium text-lg text-gray-600">12:00 - 18:00</div>
+</div>
+</div>
+<!-- DAY 3: OFF -->
+<div class="group relative flex gap-6 items-stretch mb-4 hover-glow-green rounded-card transition-colors cursor-pointer p-2 -ml-2">
+<div class="w-24 flex-shrink-0 text-right pt-3 flex flex-col items-end">
+<span class="font-mono font-medium text-lg text-gray-500 group-hover:text-ink transition-colors">14 NOV</span>
+<span class="font-body text-sm text-muted">Quarta</span>
+</div>
+<div class="absolute left-[31px] top-[26px] w-3 h-3 bg-shift-off rounded-full border-2 border-white z-10"></div>
+<div class="flex-1 bg-white border border-[#E2E8F0] border-l-4 border-l-shift-off rounded-card p-4 shadow-sm flex justify-between items-center group-hover:border-shift-off/30 transition-colors">
+<div>
+<h3 class="font-display font-bold text-lg text-shift-off mb-1">FOLGA</h3>
+<p class="text-sm text-muted">Dia Livre</p>
+</div>
+<div class="flex items-center gap-2 text-shift-off">
+<span class="material-symbols-outlined text-xl">spa</span>
+</div>
+</div>
+</div>
+<!-- DAY 4: Night Shift -->
+<div class="group relative flex gap-6 items-stretch mb-4 hover-glow-purple rounded-card transition-colors cursor-pointer p-2 -ml-2">
+<div class="w-24 flex-shrink-0 text-right pt-3 flex flex-col items-end">
+<span class="font-mono font-medium text-lg text-gray-500 group-hover:text-ink transition-colors">15 NOV</span>
+<span class="font-body text-sm text-muted">Quinta</span>
+</div>
+<div class="absolute left-[31px] top-[26px] w-3 h-3 bg-white border-2 border-shift-night rounded-full z-10"></div>
+<div class="flex-1 bg-white border border-[#E2E8F0] border-l-4 border-l-shift-night rounded-card p-4 shadow-sm flex justify-between items-center group-hover:border-shift-night/30 transition-colors">
+<div>
+<h3 class="font-display font-bold text-lg text-ink mb-1">Escala 1</h3>
+<p class="text-sm text-muted">Noite</p>
+</div>
+<div class="font-mono font-medium text-lg text-gray-600">18:00 - 00:00</div>
+</div>
+</div>
+<!-- DAY 5: Morning Shift -->
+<div class="group relative flex gap-6 items-stretch mb-4 hover-glow-blue rounded-card transition-colors cursor-pointer p-2 -ml-2">
+<div class="w-24 flex-shrink-0 text-right pt-3 flex flex-col items-end">
+<span class="font-mono font-medium text-lg text-gray-500 group-hover:text-ink transition-colors">16 NOV</span>
+<span class="font-body text-sm text-muted">Sexta</span>
+</div>
+<div class="absolute left-[31px] top-[26px] w-3 h-3 bg-white border-2 border-shift-morning rounded-full z-10"></div>
+<div class="flex-1 bg-white border border-[#E2E8F0] border-l-4 border-l-shift-morning rounded-card p-4 shadow-sm flex justify-between items-center group-hover:border-shift-morning/30 transition-colors">
+<div>
+<h3 class="font-display font-bold text-lg text-ink mb-1">Escala 2</h3>
+<p class="text-sm text-muted">Manhã</p>
+</div>
+<div class="font-mono font-medium text-lg text-gray-600">06:00 - 12:00</div>
+</div>
+</div>
+<!-- Week Separator 2 -->
+<div class="relative z-10 flex items-center gap-4 my-8">
+<div class="w-8 h-8 rounded-full bg-white border border-[#E2E8F0] flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-sm text-muted">calendar_view_week</span>
+</div>
+<span class="text-xs font-bold text-muted uppercase tracking-wider bg-background-light px-2">Semana 2</span>
+</div>
+<!-- DAY 6: Afternoon Shift -->
+<div class="group relative flex gap-6 items-stretch mb-4 hover-glow-orange rounded-card transition-colors cursor-pointer p-2 -ml-2">
+<div class="w-24 flex-shrink-0 text-right pt-3 flex flex-col items-end">
+<span class="font-mono font-medium text-lg text-gray-500 group-hover:text-ink transition-colors">17 NOV</span>
+<span class="font-body text-sm text-muted">Sábado</span>
+</div>
+<div class="absolute left-[31px] top-[26px] w-3 h-3 bg-white border-2 border-shift-afternoon rounded-full z-10"></div>
+<div class="flex-1 bg-white border border-[#E2E8F0] border-l-4 border-l-shift-afternoon rounded-card p-4 shadow-sm flex justify-between items-center group-hover:border-shift-afternoon/30 transition-colors">
+<div>
+<h3 class="font-display font-bold text-lg text-ink mb-1">Escala 3</h3>
+<p class="text-sm text-muted">Tarde</p>
+</div>
+<div class="font-mono font-medium text-lg text-gray-600">12:00 - 18:00</div>
+</div>
+</div>
+<!-- DAY 7: OFF -->
+<div class="group relative flex gap-6 items-stretch mb-4 hover-glow-green rounded-card transition-colors cursor-pointer p-2 -ml-2">
+<div class="w-24 flex-shrink-0 text-right pt-3 flex flex-col items-end">
+<span class="font-mono font-medium text-lg text-gray-500 group-hover:text-ink transition-colors">18 NOV</span>
+<span class="font-body text-sm text-muted">Domingo</span>
+</div>
+<div class="absolute left-[31px] top-[26px] w-3 h-3 bg-shift-off rounded-full border-2 border-white z-10"></div>
+<div class="flex-1 bg-white border border-[#E2E8F0] border-l-4 border-l-shift-off rounded-card p-4 shadow-sm flex justify-between items-center group-hover:border-shift-off/30 transition-colors">
+<div>
+<h3 class="font-display font-bold text-lg text-shift-off mb-1">FOLGA</h3>
+<p class="text-sm text-muted">Dia Livre</p>
+</div>
+<div class="flex items-center gap-2 text-shift-off">
+<span class="material-symbols-outlined text-xl">spa</span>
+</div>
+</div>
+</div>
+<!-- DAY 8: Night Shift -->
+<div class="group relative flex gap-6 items-stretch mb-4 hover-glow-purple rounded-card transition-colors cursor-pointer p-2 -ml-2">
+<div class="w-24 flex-shrink-0 text-right pt-3 flex flex-col items-end">
+<span class="font-mono font-medium text-lg text-gray-500 group-hover:text-ink transition-colors">19 NOV</span>
+<span class="font-body text-sm text-muted">Segunda</span>
+</div>
+<div class="absolute left-[31px] top-[26px] w-3 h-3 bg-white border-2 border-shift-night rounded-full z-10"></div>
+<div class="flex-1 bg-white border border-[#E2E8F0] border-l-4 border-l-shift-night rounded-card p-4 shadow-sm flex justify-between items-center group-hover:border-shift-night/30 transition-colors">
+<div>
+<h3 class="font-display font-bold text-lg text-ink mb-1">Escala 1</h3>
+<p class="text-sm text-muted">Noite</p>
+</div>
+<div class="font-mono font-medium text-lg text-gray-600">18:00 - 00:00</div>
+</div>
+</div>
+</div>
+<!-- Spacer for scrolling comfort -->
+<div class="h-20"></div>
+</div>
+</main>
+</div>
+<!-- Toast Notification (Hidden by default, concept only) -->
+<div class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-ink text-white px-6 py-3 rounded-full shadow-lg flex items-center gap-3 z-50 opacity-0 pointer-events-none transition-opacity duration-300" id="toast">
+<span class="material-symbols-outlined text-green-400">check_circle</span>
+<span class="font-medium text-sm">Escala copiada!</span>
+</div>
+<script>
+        // Simple mock interaction for the "Copy to Clipboard" effect
+        const rows = document.querySelectorAll('.group.relative.flex');
+        const toast = document.getElementById('toast');
+
+        rows.forEach(row => {
+            row.addEventListener('click', () => {
+                // Show toast
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+                
+                // Hide after 2s
+                setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0');
+                }, 2000);
+            });
+        });
+    </script>
+</body></html>
