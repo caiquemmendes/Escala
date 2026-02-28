@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #111111;
+  --color-background-light: #F4F5F7;
+  --color-background-dark: #101b22;
+  --color-shift-night: #6C5CE7;
+  --color-shift-morning: #0984E3;
+  --color-shift-afternoon: #E17055;
+  --color-shift-off: #00B894;
+  --color-surface: #FFFFFF;
+  --color-text-main: #2D3436;
+  --color-text-muted: #B2BEC3;
+
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-dm-sans), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  --shadow-hard: 0 2px 0 0 rgba(0, 0, 0, 0.05);
+}
+
+@layer utilities {
+  .card-interaction {
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .card-interaction:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .hover-night:hover {
+    border-color: var(--color-shift-night);
+    background-color: #F8F7FF;
+  }
+
+  .hover-morning:hover {
+    border-color: var(--color-shift-morning);
+    background-color: #F0F7FD;
+  }
+
+  .hover-afternoon:hover {
+    border-color: var(--color-shift-afternoon);
+    background-color: #FFF6F4;
+  }
+
+  .hover-off:hover {
+    border-color: var(--color-shift-off);
+    background-color: #F0FDF9;
+  }
+
+  .highlight-mint {
+    text-decoration: underline;
+    text-decoration-color: var(--color-shift-off);
+    text-decoration-thickness: 4px;
+    text-underline-offset: 4px;
+  }
+}
+
+body {
+  @apply bg-background-light text-text-main min-h-screen w-full flex flex-col overflow-auto antialiased selection:bg-shift-off selection:text-white font-body;
+}
